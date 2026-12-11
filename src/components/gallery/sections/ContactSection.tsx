@@ -4,6 +4,7 @@ import { CURRENT_YEAR } from "@/lib/site";
 import { GALLERY_IDENTITY } from "../content";
 import { FadeIn, LinesReveal } from "../Reveal";
 import { MagneticButton } from "../MagneticButton";
+import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 
 const CONTACT_DETAILS = [
   {
@@ -44,7 +45,9 @@ export const ContactSection = () => {
                 {detail.href ? (
                   <a
                     href={detail.href}
-                    target={detail.href.startsWith("http") ? "_blank" : undefined}
+                    target={
+                      detail.href.startsWith("http") ? "_blank" : undefined
+                    }
                     rel="noreferrer"
                     data-cursor="hover"
                     className="hover:underline mt-3 block font-gallery-display text-xl text-[var(--gallery-text)] transition-opacity duration-300 hover:opacity-60 md:text-2xl"
@@ -65,13 +68,20 @@ export const ContactSection = () => {
       <div className="mx-auto mt-24 w-full max-w-[1600px]">
         <h2 className="font-gallery-playwrite text-[clamp(2.5rem,11vw,7rem)] font-medium tracking-tight text-[var(--gallery-text)]">
           <LinesReveal lines={["Thank you"]} className="leading-[2]" />
-          <LinesReveal lines={["for visiting."]} className="leading-[2] md:-mt-[80px] sm:-mt-[50px] -mt-[40px] max-[426px]:-mt-[20px]" lineClassName="md:pl-8 sm:pl-6 pl-4 max-[426px]:pl-2" />
+          <LinesReveal
+            lines={["for visiting."]}
+            className="leading-[2] md:-mt-[80px] sm:-mt-[50px] -mt-[40px] max-[426px]:-mt-[20px]"
+            lineClassName="md:pl-8 sm:pl-6 pl-4 max-[426px]:pl-2"
+          />
         </h2>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-10 border-t border-[var(--gallery-line)] pt-10 md:flex-row md:items-center">
-          <MagneticButton href={`mailto:${GALLERY_IDENTITY.email}`}>
-            Start a conversation
-          </MagneticButton>
+          <div className="flex flex-wrap items-center gap-4">
+            <MagneticButton href={`mailto:${GALLERY_IDENTITY.email}`}>
+              Start a conversation
+            </MagneticButton>
+            <DownloadCvButton className="rounded-full bg-[var(--gallery-text)] font-gallery-body text-[var(--gallery-bg)]" />
+          </div>
           <p className="font-gallery-body text-[11px] uppercase tracking-[0.25em] text-[var(--gallery-subtext)]">
             © {CURRENT_YEAR} {GALLERY_IDENTITY.name}
           </p>

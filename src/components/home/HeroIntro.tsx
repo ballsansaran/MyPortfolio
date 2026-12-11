@@ -7,6 +7,7 @@ import {
 } from "../../animations/common.animations";
 import { Button } from "../ui/Button";
 import { Badge } from "../ui/Badge";
+import { DownloadCvButton } from "../ui/DownloadCvButton";
 
 export interface HeroIntroProps {
   badgeText?: string;
@@ -72,6 +73,7 @@ export const HeroIntro = ({
         >
           {ctaText}
         </Button>
+        <DownloadCvButton className="px-8 py-4 text-base" />
         <Button
           variant="secondary"
           size="lg"

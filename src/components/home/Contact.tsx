@@ -7,6 +7,7 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { CopyButton } from "../ui/CopyButton";
 import { GradientBackground } from "../ui/GradientBackground";
+import { DownloadCvButton } from "../ui/DownloadCvButton";
 
 const CONTACT_DETAILS = [
   {
@@ -101,6 +102,7 @@ export const Contact = () => {
               </div>
 
               <div className="flex flex-wrap justify-center gap-4">
+                <DownloadCvButton className="px-8 py-4 text-base" />
                 <Link href="mailto:sansaran.p10@gmail.com">
                   <Button variant="primary" size="lg" className="px-12">
                     Get in Touch

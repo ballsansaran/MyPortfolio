@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ThemeStyles } from "@/components/theme/ThemeStyles";
+import { FluidCursor } from "@/components/gallery/FluidCursor";
 import { fontVariables } from "@/lib/fonts";
 import { resolveSiteThemeId } from "@/themes";
 import "./globals.css";
@@ -26,6 +27,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary selection:text-on-primary">
         <ThemeStyles />
+        {isGallery && <FluidCursor />}
         {children}
       </body>
     </html>

@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { CURRENT_YEAR } from "@/lib/site";
+import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 import { GALLERY_IDENTITY } from "../content";
 import { TopographicRingsBackground } from "../TopographicRingsBackground";
 
@@ -14,15 +15,15 @@ export const HeroSection = () => {
   });
 
   const nameScale = useTransform(scrollYProgress, [0, 1], [1, 1.35]);
-  const letterSpacing = useTransform(scrollYProgress, [0, 1], ["0em", "0.12em"]);
+  const letterSpacing = useTransform(
+    scrollYProgress,
+    [0, 1],
+    ["0em", "0.12em"],
+  );
   const nameOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 
   return (
-    <section
-      ref={ref}
-      className="relative h-[150vh]"
-      aria-label="Introduction"
-    >
+    <section ref={ref} className="relative h-[150vh]" aria-label="Introduction">
       <div className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden px-6">
         {/* Topographic rings — interactive layer */}
         <motion.div
@@ -66,7 +67,11 @@ export const HeroSection = () => {
             <motion.span
               initial={{ y: "110%" }}
               animate={{ y: "0%" }}
-              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+              transition={{
+                duration: 1.1,
+                ease: [0.22, 1, 0.36, 1],
+                delay: 0.2,
+              }}
               className="block text-[clamp(3rem,13vw,12rem)]"
             >
               {GALLERY_IDENTITY.firstName}
@@ -76,7 +81,11 @@ export const HeroSection = () => {
             <motion.span
               initial={{ y: "110%" }}
               animate={{ y: "0%" }}
-              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
+              transition={{
+                duration: 1.1,
+                ease: [0.22, 1, 0.36, 1],
+                delay: 0.35,
+              }}
               className="block text-[clamp(3rem,13vw,12rem)]"
             >
               {GALLERY_IDENTITY.lastName}
@@ -100,6 +109,7 @@ export const HeroSection = () => {
           <p className="mt-2 font-gallery-body text-[11px] uppercase tracking-[0.35em] text-[var(--gallery-subtext)]">
             {GALLERY_IDENTITY.location}
           </p>
+          <DownloadCvButton className="mt-2 rounded-full bg-[var(--gallery-text)] font-gallery-body text-[var(--gallery-bg)]" />
         </motion.div>
 
         <motion.div
